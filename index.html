@@ -7,6 +7,9 @@
   <link rel="stylesheet" href="css/style.css">
   <!-- Подключение адаптивных стилей КР №3 -->
   <link rel="stylesheet" href="css/responsive.css">
+  
+  <!-- ДОБАВЛЕНО ДЛЯ ПР15: Сначала подключаем data.js (объект товара), затем main.js -->
+  <script src="js/data.js" defer></script>
   <script src="js/main.js" defer></script>
 </head>
 <body>
@@ -91,6 +94,12 @@
                 </button>
               </article>
             </div>
+      </section>
+
+      <section class="section js-check" aria-labelledby="js-check-title">
+        <h2 id="js-check-title">Проверка JavaScript</h2>
+        <p class="js-message">JavaScript пока не выполнился.</p>
+        <pre class="product-output"></pre>
       </section>
 
       <aside class="aside-info">

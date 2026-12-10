@@ -8,8 +8,13 @@
   <link rel="stylesheet" href="css/style.css">
   <!-- Подключение адаптивных стилей КР №3 -->
   <link rel="stylesheet" href="css/responsive.css">
+  
+  <!-- Подключение скрипта валидации -->
+  <script src="js/validation.js" defer></script>
 </head>
 <body>
+  <a class="skip-link" href="#main">Перейти к основному содержимому</a>
+
   <header class="site-header">
       <div class="site-header__inner">
           <a class="site-header__logo" href="index.html">ShopProject</a>
@@ -18,14 +23,18 @@
                   <li class="site-nav__item"><a class="site-nav__link" href="index.html">Главная</a></li>
                   <li class="site-nav__item"><a class="site-nav__link" href="catalog.html">Каталог</a></li>
                   <li class="site-nav__item"><a class="site-nav__link" href="product.html">Товар</a></li>
-                  <li class="site-nav__item"><a class="site-nav__link site-nav__link--active" href="order.html">Заявка</a></li>
+                  <li class="site-nav__item">
+                      <a class="site-nav__link site-nav__link--active" href="order.html" aria-current="page">Заявка</a>
+                  </li>
                   <li class="site-nav__item"><a class="site-nav__link" href="contacts.html">Контакты</a></li>
+                  <!-- ДОБАВЛЕНО: Ссылка на корзину -->
+                  <li class="site-nav__item"><a class="site-nav__link" href="cart.html">Корзина (<span class="cart-count">0</span>)</a></li>
               </ul>
           </nav>
       </div>
   </header>
  
-  <main>
+  <main id="main">
     <nav class="breadcrumbs" aria-label="Хлебные крошки">
       <a class="breadcrumbs__link" href="index.html">Главная</a>
       <span class="breadcrumbs__current">Оформление заявки</span>
@@ -34,28 +43,39 @@
     <section class="section">
       <h1>Оформление заявки</h1>
       
-      <!-- Сюда мы вставим форму, которую вы делали в модальном окне -->
       <form class="order-form" action="#" method="post" novalidate>
           
+          <!-- Поле Имя -->
           <div class="order-form__field">
               <label class="order-form__label" for="order-name">Имя</label>
               <input class="order-form__input" id="order-name" name="name" type="text" placeholder="Введите ваше имя" required>
+              <p class="form-error" id="order-name-error"></p>
           </div>
 
+          <!-- Поле E-mail -->
           <div class="order-form__field">
               <label class="order-form__label" for="order-email">E-mail</label>
               <input class="order-form__input" id="order-email" name="email" type="email" placeholder="example@mail.ru" required>
+              <p class="form-error" id="order-email-error"></p>
           </div>
 
+          <!-- Поле Телефон -->
           <div class="order-form__field">
               <label class="order-form__label" for="order-phone">Телефон</label>
               <input class="order-form__input" id="order-phone" name="phone" type="tel" placeholder="+7 (900) 000-00-00">
+              <p class="form-error" id="order-phone-error"></p>
           </div>
 
           <div class="order-form__actions">
               <button class="button button--primary" type="submit">Отправить заявку</button>
           </div>
+
+          <!-- Общий блок для сообщений -->
+          <p class="form-message" aria-live="polite"></p>
       </form>
+
+      <!-- ДОБАВЛЕНО: Ссылка для возврата в каталог -->
+      <p style="margin-top: 20px;"><a href="catalog.html">← Вернуться в каталог</a></p>
 
     </section>
   </main>

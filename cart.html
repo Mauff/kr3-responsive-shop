@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Корзина — Учебный интернет-магазин</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  
+  <!-- Подключаем скрипты. data.js нужен, если захотите использовать данные, cart.js - для логики -->
+  <script src="js/data.js" defer></script>
+  <script src="js/cart.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Перейти к основному содержимому</a>
+
+  <header class="site-header">
+      <div class="site-header__inner">
+          <a class="site-header__logo" href="index.html">ShopProject</a>
+          <nav class="site-nav" aria-label="Основная навигация">
+              <ul class="site-nav__list">
+                  <li class="site-nav__item"><a class="site-nav__link" href="index.html">Главная</a></li>
+                  <li class="site-nav__item"><a class="site-nav__link" href="catalog.html">Каталог</a></li>
+                  <li class="site-nav__item"><a class="site-nav__link" href="product.html">Товар</a></li>
+                  <li class="site-nav__item"><a class="site-nav__link" href="order.html">Заявка</a></li>
+                  <li class="site-nav__item"><a class="site-nav__link" href="contacts.html">Контакты</a></li>
+                  <li class="site-nav__item"><a class="site-nav__link site-nav__link--active" href="cart.html" aria-current="page">Корзина (<span class="cart-count">0</span>)</a></li>
+              </ul>
+          </nav>
+      </div>
+  </header>
+
+  <main id="main">
+    <nav class="breadcrumbs" aria-label="Хлебные крошки">
+      <a class="breadcrumbs__link" href="index.html">Главная</a>
+      <span class="breadcrumbs__current">Корзина</span>
+    </nav>
+
+    <section class="section">
+      <h1>Ваша корзина</h1>
+      
+      <!-- Сюда JS будет вставлять карточки товаров -->
+      <div id="cart-items-container" class="products-grid" style="margin-top: 20px;"></div>
+      
+      <!-- Блок для итоговой суммы -->
+      <div style="margin-top: 30px; padding: 20px; background: #f3f4f6; border-radius: 8px;">
+        <p style="font-size: 1.5rem; font-weight: bold; margin: 0;">
+          Итого к оплате: <span id="cart-total-price">0</span> руб.
+        </p>
+        <button class="button button--primary" style="margin-top: 15px;" onclick="window.location.href='order.html'">Оформить заявку</button>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Учебный проект. Все права защищены.</p>
+    <p>Дисциплина: Фронтенд и бэкенд разработка</p>
+  </footer>
+</body>
+</html>

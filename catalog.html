@@ -8,9 +8,13 @@
   <link rel="stylesheet" href="css/style.css">
   <!-- Подключение адаптивных стилей КР №3 -->
   <link rel="stylesheet" href="css/responsive.css">
+
+  <!-- Подключение скриптов: data.js ДО cart.js, cart.js ДО catalog.js -->
+  <script src="js/data.js" defer></script>
+  <script src="js/cart.js" defer></script>
+  <script src="js/catalog.js" defer></script>
 </head>
 <body>
-  <!-- Ссылка для пропуска навигации (A11y) -->
   <a class="skip-link" href="#main">Перейти к основному содержимому</a>
 
   <header class="site-header">
@@ -22,7 +26,6 @@
                       <a class="site-nav__link" href="index.html">Главная</a>
                   </li>
                   <li class="site-nav__item">
-                      <!-- Добавлен aria-current="page" -->
                       <a class="site-nav__link site-nav__link--active" href="catalog.html" aria-current="page">Каталог</a>
                   </li>
                   <li class="site-nav__item">
@@ -34,14 +37,16 @@
                   <li class="site-nav__item">
                       <a class="site-nav__link" href="contacts.html">Контакты</a>
                   </li>
+                  <!-- Добавлена ссылка на корзину со счетчиком -->
+                  <li class="site-nav__item">
+                      <a class="site-nav__link" href="cart.html">Корзина (<span class="cart-count">0</span>)</a>
+                  </li>
               </ul>
           </nav>
       </div>
   </header>
 
-  <!-- Добавлен id="main" -->
   <main id="main">
-    <!-- Исправленные хлебные крошки (БЭМ) -->
     <nav class="breadcrumbs" aria-label="Хлебные крошки">
       <a class="breadcrumbs__link" href="index.html">Главная</a>
       <span class="breadcrumbs__current">Каталог</span>
@@ -51,75 +56,55 @@
       <h1>Каталог товаров</h1>
       <p>
         На этой странице представлен учебный каталог товаров.
-        В дальнейшем здесь будут добавлены фильтры, сортировка и более
-        подробные карточки.
+        Используйте поиск, фильтры и сортировку для выбора нужных позиций.
       </p>
     </section>
     
     <section class="catalog-layout">
-      <aside class="catalog-filters">
-        <h2>Фильтры</h2>
-
-        <form class="filters-form" action="#" method="get">
-          <fieldset>
-            <legend>Категория</legend>
-            <label>
-              <input type="checkbox" name="category" value="all">
-              Все товары
-            </label>
-            <label>
-              <input type="checkbox" name="category" value="popular">
-              Популярные
-            </label>
-            <label>
-              <input type="checkbox" name="category" value="new">
-              Новинки
-            </label>
-          </fieldset>
-
-          <fieldset>
-            <legend>Цена</legend>
-            <label for="price-from">От</label>
-            <input id="price-from" name="price-from" type="number" min="0" placeholder="0">
-            <label for="price-to">До</label>
-            <input id="price-to" name="price-to" type="number" min="0" placeholder="5000">
-          </fieldset>
-
-          <!-- Модификатор для кнопки -->
-          <button class="button button--primary" type="submit">Применить</button>
-        </form>
-      </aside>
-
-      <section class="catalog-products">
+      <section class="catalog-products" style="width: 100%;">
         <h2>Список товаров</h2>
 
-        <div class="products-grid">
-          
-          <!-- Товар 1 -->
-          <article class="product-card">
-            <h3 class="product-card__title">Товар 1</h3>
-            <p class="product-card__description">Краткое описание учебного товара.</p>
-            <p class="product-card__price">Цена: 1000 руб.</p>
-            <a class="button button--primary product-card__button" href="product.html">Подробнее</a>
-          </article>
+        <!-- Панель управления каталогом -->
+        <section class="catalog-controls" aria-label="Управление каталогом" style="display: flex; gap: 15px; margin-bottom: 20px; flex-wrap: wrap;">
+          <div class="catalog-controls__group">
+            <label for="catalog-search" style="display: block; margin-bottom: 5px;">Поиск товара</label>
+            <input
+              id="catalog-search"
+              class="catalog-controls__input"
+              type="search"
+              placeholder="Введите название товара"
+              autocomplete="off"
+            >
+          </div>
 
-          <!-- Товар 2 -->
-          <article class="product-card">
-            <h3 class="product-card__title">Товар 2</h3>
-            <p class="product-card__description">Краткое описание учебного товара.</p>
-            <p class="product-card__price">Цена: 1500 руб.</p>
-            <a class="button button--primary product-card__button" href="product.html">Подробнее</a>
-          </article>
+          <div class="catalog-controls__group">
+            <label for="category-filter" style="display: block; margin-bottom: 5px;">Категория</label>
+            <select id="category-filter" class="catalog-controls__select">
+              <option value="all">Все категории</option>
+              <option value="kitchen">Кухня</option>
+              <option value="home">Дом</option>
+              <option value="electronics">Электроника</option>
+            </select>
+          </div>
 
-          <!-- Товар 3 -->
-          <article class="product-card">
-            <h3 class="product-card__title">Товар 3</h3>
-            <p class="product-card__description">Краткое описание учебного товара.</p>
-            <p class="product-card__price">Цена: 2000 руб.</p>
-            <a class="button button--primary product-card__button" href="product.html">Подробнее</a>
-          </article>
+          <div class="catalog-controls__group">
+            <label for="sort-select" style="display: block; margin-bottom: 5px;">Сортировка</label>
+            <select id="sort-select" class="catalog-controls__select">
+              <option value="default">По умолчанию</option>
+              <option value="price-asc">Сначала дешевле</option>
+              <option value="price-desc">Сначала дороже</option>
+              <option value="title-asc">По названию А-Я</option>
+            </select>
+          </div>
+        </section>
 
-        </div>
+        <!-- Блоки для вывода количества и пустого состояния -->
+        <p class="catalog-count" aria-live="polite"></p>
+        <p class="catalog-empty" hidden>По выбранным условиям товары не найдены.</p>
+
+        <!-- КОНТЕЙНЕР, КУДА JS БУДЕТ ВСТАВЛЯТЬ КАРТОЧКИ -->
+        <div class="products-grid" data-products-container></div>
+
       </section>
     </section>
   </main>
